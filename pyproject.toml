@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speex-codec"
+version = "1.0.0"
+description = "Speex speech codec (encoder and decoder) for Python, with libspeex built in"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "vendor/speex/COPYING"]
+authors = [{ name = "willheisenberg" }]
+keywords = ["speex", "codec", "audio", "voip", "sip"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C",
+    "Topic :: Multimedia :: Sound/Audio :: Conversion",
+    "Topic :: Communications :: Telephony",
+]
+
+[project.urls]
+Source = "https://github.com/willheisenberg/speex-codec"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+speex_codec = ["py.typed", "*.pyi"]
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.cibuildwheel]
+build = "cp310-*"
+skip = "*-win32 *_i686"
+test-requires = "pytest"
+test-command = "pytest {project}/tests -q"

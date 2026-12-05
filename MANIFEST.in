@@ -1,0 +1,4 @@
+include LICENSE README.md
+recursive-include vendor *.c *.h COPYING README.md
+include src/speex_codec/*.pyi src/speex_codec/py.typed
+recursive-include tests *.py
